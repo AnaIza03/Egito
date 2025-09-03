@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Egito Antigo - A Terra dos Faraós</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto&display=swap" rel="stylesheet" />
+  
+  <style>
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #fdfcf5;
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3 {
+  font-weight: bold;
+  color: #b8860b; 
+}
+
+p {
+  line-height: 1.6;
+}
+
+nav {
+  background-color: #fff8e1;
+  padding: 1rem 2rem;
+  border-bottom: 3px solid #f4d03f;
+}
+
+nav ul {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  text-decoration: none;
+  color: #444;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #b8860b;
+}
+
+section {
+  padding: 4rem 2rem;
+  max-width: 1100px;
+  margin: auto;
+}
+
+section h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 4px solid #f4d03f;
+  display: inline-block;
+  padding-bottom: 0.5rem;
+}
+
+#historia .grid {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+#historia .grid div:first-child {
+  width: 80px;
+  height: 80px;
+  background: #f1c40f;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: bold;
+  text-align: center;
+  padding: 0.5rem;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+}
+
+#cultura .grid,
+#deuses .grid,
+#galeria .grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card img {
+  max-width: 100%;
+  border-radius: 10px;
+}
+
+footer {
+  text-align: center;
+  background: #f4d03f;
+  color: #333;
+  padding: 1.5rem;
+  margin-top: 3rem;
+}
+
+@media (max-width: 900px) {
+  nav ul {
+    gap: 1.3rem;
+    font-size: 0.875rem;
+  }
+
+  h1 {
+    font-size: 2.2rem !important;
+  }
+
+  h2 {
+    font-size: 1.3rem !important;
+  }
+
+  section {
+    padding: 2rem 1rem;
+  }
+
+  #historia .grid {
+    grid-template-columns: 70px 1fr !important;
+    gap: 1rem !important;
+  }
+
+  #historia .grid div:first-child {
+    width: 60px !important;
+    height: 60px !important;
+    font-size: 0.7rem !important;
+    padding: 0.3rem !important;
+  }
+
+  #cultura .grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  #deuses .grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  #galeria .grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+</style>
+
+  </style>
+</head>
+
+<body class="bg-yellow-50 text-gray-900">
+
+  <nav id="navbar" class="fixed top-0 w-full bg-yellow-700 text-white p-4 z-50 transition-all">
+    <div class="max-w-6xl mx-auto flex justify-between items-center px-4">
+      <a href="#top" class="text-2xl font-bold tracking-wide hover:text-yellow-300">𓂀 Egito Antigo</a>
+      <ul class="hidden md:flex space-x-6 text-sm font-medium">
+        <li><a href="#historia" class="hover:text-yellow-300 transition">História</a></li>
+        <li><a href="#cultura" class="hover:text-yellow-300 transition">Cultura</a></li>
+        <li><a href="#deuses" class="hover:text-yellow-300 transition">Deuses</a></li>
+        <li><a href="#faraos" class="hover:text-yellow-300 transition">Faraós</a></li>
+        <li><a href="#galeria" class="hover:text-yellow-300 transition">Galeria</a></li>
+        <li><a href="#recursos" class="hover:text-yellow-300 transition">Recursos</a></li>
+      </ul>
+
+      <button id="menu-btn" class="md:hidden focus:outline-none">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-yellow-600 text-white px-6 py-4 space-y-3">
+      <a href="#historia" class="block hover:text-yellow-300">História</a>
+      <a href="#cultura" class="block hover:text-yellow-300">Cultura</a>
+      <a href="#deuses" class="block hover:text-yellow-300">Deuses</a>
+      <a href="#faraos" class="block hover:text-yellow-300">Faraós</a>
+      <a href="#galeria" class="block hover:text-yellow-300">Galeria</a>
+      <a href="#recursos" class="block hover:text-yellow-300">Recursos</a>
+    </div>
+  </nav>
+
+<!--hero-->
+
+  <section id="top" class="relative mt-16 h-[450px] md:h-[600px] overflow-hidden">
+    <img src="./Img/representacao-piramde-queops.webp" alt="Pirâmide de Quéops"
+      class="w-full h-full object-cover brightness-75" />
+    <div class="absolute inset-0 flex flex-col justify-center items-center text-center px-6 md:px-0 text-yellow-300 drop-shadow-lg">
+      <h1 class="text-4xl md:text-6xl font-extrabold mb-4 animate-pulse">A Terra dos Faraós</h1>
+      <p class="max-w-xl text-lg md:text-xl font-light mb-6">Descubra a civilização que moldou a história da humanidade.</p>
+      <a href="#historia"
+        class="bg-yellow-500 hover:bg-yellow-400 text-white font-semibold px-6 py-3 rounded-full shadow-lg transition duration-300">
+        Explorar
+      </a>
+    </div>
+  </section>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-16">
+
+<!-- História com Linha do Tempo -->
+<section id="historia" class="scroll-mt-24">
+  <h2 class="text-3xl font-bold text-yellow-700 mb-8 border-b-4 border-yellow-500 inline-block pb-2">📜 História</h2>
+  
+  <div class="space-y-8 max-w-4xl mx-auto">
+
+    <div class="grid grid-cols-[100px_1fr] gap-4 items-center">
+      <div class="w-20 h-20 bg-yellow-500 rounded-full flex items-center justify-center 
+                  text-white font-bold text-sm shadow-lg text-center leading-tight p-2">
+        3100<br>a.C.
+      </div>
+      <div>
+        <p class="text-gray-800 text-lg font-semibold mb-1">Unificação do Egito</p>
+        <p class="text-gray-700 leading-relaxed">
+          O rei Menés unificou o Alto e Baixo Egito, iniciando a Primeira Dinastia.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-[100px_1fr] gap-4 items-center">
+      <div class="w-20 h-20 bg-yellow-500 rounded-full flex items-center justify-center 
+                  text-white font-bold text-sm shadow-lg text-center leading-tight p-2">
+        2600<br>a.C.
+      </div>
+      <div>
+        <p class="text-gray-800 text-lg font-semibold mb-1">Construção das Pirâmides</p>
+        <p class="text-gray-700 leading-relaxed">
+          As grandes pirâmides de Gizé, incluindo a de Quéops, foram erguidas.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-[100px_1fr] gap-4 items-center">
+      <div class="w-20 h-20 bg-yellow-500 rounded-full flex items-center justify-center 
+                  text-white font-bold text-sm shadow-lg text-center leading-tight p-2">
+        1330<br>a.C.
+      </div>
+      <div>
+        <p class="text-gray-800 text-lg font-semibold mb-1">Reinado de Tutancâmon</p>
+        <p class="text-gray-700 leading-relaxed">
+          Faraó jovem cujo túmulo foi descoberto intacto, revelando tesouros incríveis.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-[100px_1fr] gap-4 items-center">
+      <div class="w-20 h-20 bg-yellow-500 rounded-full flex items-center justify-center 
+                  text-white font-bold text-sm shadow-lg text-center leading-tight p-2">
+        30<br>a.C.
+      </div>
+      <div>
+        <p class="text-gray-800 text-lg font-semibold mb-1">Fim do Egito Antigo</p>
+        <p class="text-gray-700 leading-relaxed">
+          Cleópatra VII morre, e o Egito torna-se província do Império Romano.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+    <!-- Cultura -->
+    <section id="cultura" class="scroll-mt-24">
+      <h2 class="text-3xl font-bold text-yellow-700 mb-8 border-b-4 border-yellow-500 inline-block pb-2">🎭 Cultura</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+        <div class="bg-white shadow-lg rounded-xl p-6 hover:scale-105 transform transition duration-300 cursor-pointer">
+          <h3 class="font-bold text-yellow-600 mb-2 text-xl">Religião</h3>
+          <p class="text-gray-700">Os egípcios eram politeístas, acreditando em deuses como Rá, Ísis e Osíris.</p>
+        </div>
+        <div class="bg-white shadow-lg rounded-xl p-6 hover:scale-105 transform transition duration-300 cursor-pointer">
+          <h3 class="font-bold text-yellow-600 mb-2 text-xl">Hieróglifos</h3>
+          <p class="text-gray-700">Um dos sistemas de escrita mais antigos, usado em templos e papiros. 𓀂𓀬𓁅𓁅𓃂𓄆𓃻𓀛</p>
+        </div>
+        <div class="bg-white shadow-lg rounded-xl p-6 hover:scale-105 transform transition duration-300 cursor-pointer">
+          <h3 class="font-bold text-yellow-600 mb-2 text-xl">Arte</h3>
+          <p class="text-gray-700">Esculturas, pinturas murais e joias simbolizavam poder e religiosidade.</p>
+        </div>
+        <div class="bg-white shadow-lg rounded-xl p-6 hover:scale-105 transform transition duration-300 cursor-pointer">
+          <h3 class="font-bold text-yellow-600 mb-2 text-xl">Arquitetura</h3>
+          <p class="text-gray-700">Templos monumentais e pirâmides eram construídos com precisão impressionante.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deuses Egípcios -->
+    <section id="deuses" class="scroll-mt-24">
+      <h2 class="text-3xl font-bold text-yellow-700 mb-8 border-b-4 border-yellow-500 inline-block pb-2">🛕 Deuses Egípcios</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+
+        <div
+          class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-center text-center hover:shadow-yellow-400 transition-shadow cursor-pointer group">
+          <img src="./Img/deus-egipcio-anubis-com-desenho-a-mao-ou-estilo-de-esboco-anubis-preto-e-branco_7130-2028 (1).jpg" alt="Anúbis"
+            class="w-32 h-32 object-cover rounded-full mb-4 border-4 border-yellow-500 group-hover:scale-110 transition-transform" />
+          <h3 class="font-semibold text-xl text-yellow-700 mb-2">Anúbis</h3>
+          <p class="text-gray-700 text-sm">Deus dos mortos e da mumificação, protetor das necrópoles.</p>
+        </div>
+        <div
+          class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-center text-center hover:shadow-yellow-400 transition-shadow cursor-pointer group">
+          <img src="./Img/rbz1g3jf4v031.webp" alt="Rá"
+            class="w-32 h-32 object-cover rounded-full mb-4 border-4 border-yellow-500 group-hover:scale-110 transition-transform" />
+          <h3 class="font-semibold text-xl text-yellow-700 mb-2">Rá</h3>
+          <p class="text-gray-700 text-sm">Deus do sol, criador do mundo e símbolo de poder e luz.</p>
+        </div>
+        <div
+          class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-center text-center hover:shadow-yellow-400 transition-shadow cursor-pointer group">
+          <img src="./Img/istockphoto-1301793567-612x612.jpg" alt="Ísis"
+            class="w-32 h-32 object-cover rounded-full mb-4 border-4 border-yellow-500 group-hover:scale-110 transition-transform" />
+          <h3 class="font-semibold text-xl text-yellow-700 mb-2">Ísis</h3>
+          <p class="text-gray-700 text-sm">Deusa da magia, maternidade e fertilidade, esposa de Osíris.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Faraós -->
+    <section id="faraos" class="scroll-mt-24">
+      <h2 class="text-3xl font-bold text-yellow-700 mb-8 border-b-4 border-yellow-500 inline-block pb-2">👑 Faraós Famosos</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <div class="flex items-center bg-yellow-100 p-4 rounded-xl shadow-lg hover:shadow-yellow-400 transition-shadow cursor-pointer">
+          <img src="./Img/esboco-da-mascara-do-farao-de-tutancamon-no-egito-antigo_8071-14483.jpg" alt="Tutancâmon"
+            class="w-20 h-20 object-cover rounded-full mr-4 border-2 border-yellow-500" />
+          <div>
+            <h3 class="font-bold text-yellow-700 text-xl">Tutancâmon</h3>
+            <p class="text-gray-700 text-sm">O jovem faraó conhecido por seu tesouro funerário intacto.</p>
+          </div>
+        </div>
+        <div class="flex items-center bg-yellow-100 p-4 rounded-xl shadow-lg hover:shadow-yellow-400 transition-shadow cursor-pointer">
+          <img src="./Img/Frederick_Augustus_Sandys_-_Cleopatra_VII_69-30_BC_Queen_of_Egypt_dissolving_pearls_in_wine_1866_-_(MeisterDrucke-1180461).jpg" alt="Cleópatra"
+            class="w-20 h-20 object-cover rounded-full mr-4 border-2 border-yellow-500" />
+          <div>
+            <h3 class="font-bold text-yellow-700 text-xl">Cleópatra VII</h3>
+            <p class="text-gray-700 text-sm">A última rainha do Egito, famosa por sua inteligência e alianças políticas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galeria de Imagens -->
+    <section id="galeria" class="scroll-mt-24">
+      <h2 class="text-3xl font-bold text-yellow-700 mb-8 border-b-4 border-yellow-500 inline-block pb-2">🖼️ Galeria</h2>
+      <p class="text-center max-w-2xl mx-auto mb-6 text-gray-700">Clique nas imagens para ampliar e baixar.</p>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6 max-w-7xl mx-auto">
+
+        <img src="./Img/istockphoto-1747201512-612x612.jpg" alt="Pirâmide de Quéops"
+          class="rounded-lg shadow-lg cursor-pointer hover:scale-105 transition-transform" data-full="https://upload.wikimedia.org/wikipedia/commons/3/3c/Kheops-Pyramid.jpg" />
+
+        <img src="./Img/Egyptian_18th_Dynasty_-_Anubis_Egyptian_god_of_the_dead_from_a_chest_in_the_form_of_a_shrine_from_the_to_-_(MeisterDrucke-418035).jpg" alt="Estátua de Anúbis"
+          class="rounded-lg shadow-lg cursor-pointer hover:scale-105 transition-transform" data-full="https://upload.wikimedia.org/wikipedia/commons/9/9a/Ancient_Egyptian_Anubis_Statue.jpg" />
+      
+        <img src="./Img/Great_Sphinx_of_Giza_-_20080716a.jpg" alt="Deus Rá"
+          class="rounded-lg shadow-lg cursor-pointer hover:scale-105 transition-transform" data-full="https://upload.wikimedia.org/wikipedia/commons/3/3a/Egyptian_God_Ra.jpg" />
+        
+          <img src="./Img/TUTANCAMON-EGITO2h.webp" alt="Máscara de Tutancâmon"
+          class="rounded-lg shadow-lg cursor-pointer hover:scale-105 transition-transform" data-full="https://upload.wikimedia.org/wikipedia/commons/e/e1/Tutankhamun_Mask_Replica.jpg" />
+      </div>
+    </section>
+
+    <!-- Recursos -->
+    <section id="recursos" class="scroll-mt-24">
+      <h2 class="text-3xl font-bold text-yellow-700 mb-8 border-b-4 border-yellow-500 inline-block pb-2">📚 Recursos Extras</h2>
+      <p class="text-center max-w-2xl mx-auto mb-8 text-gray-700">Confira mais conteúdos e links úteis para aprender ainda mais sobre o Egito Antigo.</p>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+
+        <a href="https://pt.wikipedia.org/wiki/Antigo_Egito" target="_blank"
+          class="bg-white p-6 rounded-xl shadow-lg hover:shadow-yellow-400 transition-shadow flex flex-col items-center text-center cursor-pointer">
+          <span class="text-4xl mb-3">🌍</span>
+          <h3 class="font-bold text-yellow-600 text-xl mb-2">História no Wikipédia</h3>
+          <p class="text-gray-700 text-sm">Artigo completo sobre o Egito Antigo.</p>
+        </a>
+
+        <a href="https://donatoviagens.com.br/curiosidades-sobre-o-egito/" target="_blank"
+          class="bg-white p-6 rounded-xl shadow-lg hover:shadow-yellow-400 transition-shadow flex flex-col items-center text-center cursor-pointer">
+          <span class="text-4xl mb-3">📰</span>
+          <h3 class="font-bold text-yellow-600 text-xl mb-2">Artigo do Donato</h3>
+          <p class="text-gray-700 text-sm">10 Curiosidades sobre o Egito que você...</p>
+        </a>
+       
+        <a href="https://pt.wikipedia.org/wiki/Alimenta%C3%A7%C3%A3o_no_Antigo_Egito" target="_blank"
+          class="bg-white p-6 rounded-xl shadow-lg hover:shadow-yellow-400 transition-shadow flex flex-col items-center text-center cursor-pointer">
+          <span class="text-4xl mb-3">🥗</span>
+          <h3 class="font-bold text-yellow-600 text-xl mb-2">Comida do antigo Egito no Wikipédia </h3>
+          <p class="text-gray-700 text-sm">Alimentação no Antigo Egito</p>
+        </a>
+
+
+<div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-yellow-400 transition-shadow flex flex-col items-center text-center">
+  <span class="text-4xl mb-3">🎥</span>
+  <h3 class="font-bold text-yellow-600 text-xl mb-4">Pyramids of Egypt Virtual Tour </h3>
+  
+  <div id="video-wrapper" class="relative w-full aspect-video rounded-lg overflow-hidden shadow-md cursor-pointer bg-black">
+    <img src="https://img.youtube.com/vi/mOuvAJRknXk/hqdefault.jpg" 
+         alt="Thumbnail Egito" 
+         class="absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 flex items-center justify-center">
+      <button id="play-btn" class="bg-red-600 text-white rounded-full p-4 shadow-lg hover:bg-red-500 transition">
+        ▶
+      </button>
+    </div>
+  </div>
+</div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+  <footer class="bg-yellow-600 text-white text-center p-3 mt-6">
+    <p class="text-sm">&copy; 2025 - Site sobre o Egito Antigo - Feito por Ana Izabelle de Itapissuma II</p>
+  </footer>
+  <script>
+  const menuBtn = document.getElementById("menu-btn");
+  const mobileMenu = document.getElementById("mobile-menu");
+
+  menuBtn.addEventListener("click", () => {
+    mobileMenu.classList.toggle("hidden"); 
+  });
+  document.getElementById("play-btn").addEventListener("click", function() {
+    const wrapper = document.getElementById("video-wrapper");
+    wrapper.innerHTML = `
+      <iframe class="w-full h-full"
+        src="https://www.youtube.com/embed/mOuvAJRknXk?autoplay=1"
+        title="Documentário Egito Antigo"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+      </iframe>
+    `;
+  });
+</script>
+    </section
